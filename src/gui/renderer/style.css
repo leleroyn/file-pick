@@ -1,0 +1,263 @@
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #1e1e2e;
+  --surface: #2a2a3e;
+  --surface2: #313149;
+  --border: #3d3d5c;
+  --text: #cdd6f4;
+  --text-dim: #6c7086;
+  --primary: #89b4fa;
+  --primary-hover: #74c7ec;
+  --success: #a6e3a1;
+  --warn: #f9e2af;
+  --error: #f38ba8;
+  --info: #89dceb;
+  --scan: #cba6f7;
+  --copy: #a6e3a1;
+  --preview: #f9e2af;
+  --radius: 8px;
+  --radius-sm: 4px;
+  font-size: 14px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- App layout ---- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.app-header {
+  padding: 16px 24px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-left { flex: 1; }
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.github-link {
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.github-link:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* ---- Form area ---- */
+.form-area {
+  padding: 16px 24px 10px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.hint {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.path-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Inputs ---- */
+.path-input, .text-input, .datetime-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.path-input { flex: 1; cursor: default; }
+.text-input  { width: 100%; }
+.datetime-input { width: 260px; color-scheme: dark; }
+
+.path-input:focus, .text-input:focus, .datetime-input:focus {
+  border-color: var(--primary);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  padding: 7px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary  { background: var(--primary); color: #1e1e2e; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
+
+.btn-outline { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.btn-outline:hover:not(:disabled) { color: var(--text); border-color: var(--text-dim); }
+
+/* ---- Options row ---- */
+.options-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-dim);
+  user-select: none;
+}
+.checkbox-label input[type=checkbox] { cursor: pointer; accent-color: var(--primary); }
+
+/* ---- Action row ---- */
+.action-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---- Progress bar ---- */
+.progress-bar-wrap {
+  margin: 0 24px 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  height: 22px;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.progress-bar {
+  background: var(--primary);
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius);
+  transition: width 0.2s ease;
+}
+.progress-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e1e2e;
+  pointer-events: none;
+}
+
+/* ---- Log area ---- */
+.log-area {
+  flex: 1;
+  margin: 0 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+/* ---- Badges ---- */
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-idle    { background: var(--surface2); color: var(--text-dim); }
+.badge-running { background: rgba(137,180,250,0.2); color: var(--primary); }
+.badge-done    { background: rgba(166,227,161,0.2); color: var(--success); }
+.badge-error   { background: rgba(243,139,168,0.2); color: var(--error); }
+
+.log-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  line-height: 1.6;
+  min-height: 0;
+}
+.log-placeholder { color: var(--text-dim); font-style: italic; }
+
+/* ---- Log lines ---- */
+.log-line { white-space: pre-wrap; word-break: break-all; }
+.log-info    { color: var(--info); }
+.log-scan    { color: var(--scan); }
+.log-copy    { color: var(--copy); }
+.log-preview { color: var(--preview); }
+.log-error   { color: var(--error); }
+.log-success { color: var(--success); font-weight: 600; }
+
+/* ---- Scrollbar ---- */
+.log-content::-webkit-scrollbar { width: 6px; }
+.log-content::-webkit-scrollbar-track { background: transparent; }
+.log-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
